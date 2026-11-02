@@ -10,7 +10,7 @@ import educationRoutes from "./routes/education.routes";
 import projectRoutes from "./routes/project.routes";
 import skillRoutes from "./routes/skill.routes";
 import contactRoutes from "./routes/contact.routes";
-
+import experienceRoutes from "./routes/experience.routes";
 const app = express();
 
 app.use(
@@ -34,6 +34,7 @@ app.use("/api/education", educationRoutes);
 app.use("/api/projects", projectRoutes);
 app.use("/api/skills", skillRoutes);
 app.use("/api/contact", contactRoutes);
+app.use("/api/experience", experienceRoutes);
 
 // Handle unknown routes
 app.use(notFoundMiddleware);

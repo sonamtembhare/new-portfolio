@@ -22,6 +22,21 @@ export const findUserByEmail = async (email: string) => {
     return result[0] ?? null;
 };
 
+export const checkUserEmail = async (email: string) => {
+    const result = await db
+        .select({
+            id: users.id,
+            name: users.name,
+            email: users.email,
+        })
+        .from(users)
+        .where(eq(users.email, email.trim().toLowerCase()))
+        .limit(1);
+
+    return result[0] ?? null;
+};
+
+
 export const createUser = async (data: {
     name: string;
     email: string;

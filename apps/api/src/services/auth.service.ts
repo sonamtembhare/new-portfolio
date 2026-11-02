@@ -1,7 +1,6 @@
 
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { env } from "../config/env";
+import { generateAccessToken } from "../utils/jwt";
 
 export const hashPassword = async (password: string) => {
     return bcrypt.hash(password, 10);
@@ -15,7 +14,14 @@ export const comparePassword = async (
 };
 
 export const generateToken = (userId: string) => {
-    return jwt.sign({ userId }, env.JWT_SECRET, {
-        expiresIn: "1d",
+    const id = Number(userId);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new Error("Invalid user ID");
+    }
+
+    return generateAccessToken({
+        id,
+        email: "",
     });
 };

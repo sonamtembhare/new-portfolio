@@ -1,5 +1,5 @@
 
-import jwt from "jsonwebtoken";
+import jwt, { type SignOptions } from "jsonwebtoken";
 import { env } from "../config/env";
 
 export interface JwtPayload {
@@ -7,29 +7,44 @@ export interface JwtPayload {
     email: string;
 }
 
-export const generateToken = (payload: JwtPayload): string => {
-    if (!env.JWT_SECRET) {
-        throw new Error("JWT_SECRET is missing");
-    }
-
-    return jwt.sign(payload, env.JWT_SECRET, {
-        expiresIn: "1d",
+export const generateAccessToken = (payload: JwtPayload): string => {
+    return jwt.sign(payload, env.JWT_ACCESS_TOKEN_SECRET, {
+        expiresIn: env.JWT_ACCESS_TOKEN_EXPIRY as SignOptions["expiresIn"],
     });
 };
 
-export const verifyToken = (token: string): JwtPayload => {
-    if (!env.JWT_SECRET) {
-        throw new Error("JWT_SECRET is missing");
-    }
+export const generateRefreshToken = (payload: JwtPayload): string => {
+    return jwt.sign(payload, env.JWT_REFRESH_TOKEN_SECRET, {
+        expiresIn: env.JWT_REFRESH_TOKEN_EXPIRY as SignOptions["expiresIn"],
+    });
+};
 
-    const decoded = jwt.verify(token, env.JWT_SECRET);
+export const verifyAccessToken = (token: string): JwtPayload => {
+    const decoded = jwt.verify(token, env.JWT_ACCESS_TOKEN_SECRET);
 
     if (
         typeof decoded === "string" ||
         typeof decoded.id !== "number" ||
         typeof decoded.email !== "string"
     ) {
-        throw new Error("Invalid token payload");
+        throw new Error("Invalid access token payload");
+    }
+
+    return {
+        id: decoded.id,
+        email: decoded.email,
+    };
+};
+
+export const verifyRefreshToken = (token: string): JwtPayload => {
+    const decoded = jwt.verify(token, env.JWT_REFRESH_TOKEN_SECRET);
+
+    if (
+        typeof decoded === "string" ||
+        typeof decoded.id !== "number" ||
+        typeof decoded.email !== "string"
+    ) {
+        throw new Error("Invalid refresh token payload");
     }
 
     return {

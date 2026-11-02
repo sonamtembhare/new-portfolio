@@ -15,3 +15,4 @@ router.get("/skills", getSkillsController);
 router.get("/education", getEducationController);
 
 export default router;
+    

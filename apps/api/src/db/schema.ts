@@ -6,6 +6,7 @@ import {
     text,
     timestamp,
     varchar,
+    real
 } from "drizzle-orm/pg-core";
 
 export const users = pgTable("users", {
@@ -35,6 +36,7 @@ export const projects = pgTable("projects", {
     techStack: text("tech_stack").notNull(),
     liveUrl: text("live_url"),
     githubUrl: text("github_url"),
+    imageUrl: text("image_url"),
     featured: boolean("featured").default(false).notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -62,4 +64,20 @@ export const contacts = pgTable("contacts", {
     email: varchar("email", { length: 255 }).notNull(),
     message: text("message").notNull(),
     createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+export const experience = pgTable("experience", {
+    id: serial("id").primaryKey(),
+    jobTitle: varchar("job_title", { length: 150 }).notNull(),
+    company: varchar("company", { length: 150 }),
+    employmentType: varchar("employment_type", { length: 100 }),
+    location: varchar("location", { length: 150 }),
+    startYear: integer("start_year").notNull(),
+    endYear: integer("end_year"),
+    description: text("description"),
+    isCurrent: boolean("is_current").default(true).notNull(),
+});
+export const playingWithNeon = pgTable("playing_with_neon", {
+    id: integer("id").primaryKey(),
+    name: text("name").notNull(),
+    value: real("value"),
 });
