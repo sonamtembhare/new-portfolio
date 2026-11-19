@@ -27,3 +27,18 @@ export const deleteSkill = async (id: number) => {
 
     return skill;
 };
+export const updateSkill = async (
+    id: number,
+    data: {
+        name: string;
+        category: string;
+    }
+) => {
+    const [skill] = await db
+        .update(skills)
+        .set(data)
+        .where(eq(skills.id, id))
+        .returning();
+
+    return skill;
+};
