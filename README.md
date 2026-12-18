@@ -1,159 +1,218 @@
-# Turborepo starter
+# Sonam Tembhare — Portfolio
 
-This Turborepo starter is maintained by the Turborepo core team.
+A full-stack personal portfolio and content management platform for **Sonam Tembhare**, Full Stack Developer. The project is a TypeScript monorepo containing a public portfolio website, an admin dashboard, a REST API, and an Expo mobile admin app.
 
-## Using this example
+## Live Links
 
-Run the following command:
+| Service | URL |
+| --- | --- |
+| Portfolio Website | https://new-portfolio-23vs.vercel.app |
+| Backend API | https://new-portfolio-api-one.vercel.app |
+| GitHub | https://github.com/sonamtembhare |
 
-```sh
-npx create-turbo@latest
+## Overview
+
+This project showcases projects, skills, experience, and education, while giving the site owner an authenticated admin dashboard to manage content and respond to contact messages.
+
+The contact form stores messages in PostgreSQL and supports replying to visitors directly from the admin dashboard over SMTP. An Expo mobile app provides on-the-go management for projects, skills, experience, and education.
+
+## Features
+
+- **Public portfolio** — Home, About, Skills, Experience, Projects, and Contact pages
+- **Admin dashboard** — Manage projects, skills, experience, education, and contact messages
+- **Contact workflow** — Stores `name`, `email`, `subject`, and `message`; admin can reply via SMTP and track reply status
+- **Authentication** — JWT access/refresh tokens with admin-protected management routes
+- **Media uploads** — Cloudinary integration for project images in the mobile app
+- **Mobile admin app** — Expo React Native app with CRUD screens for Projects, Skills, Experience, and Education
+- **Responsive UI** — Light, modern portfolio layout optimized for desktop and mobile
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Web | Next.js 16, React 19, TypeScript, Lucide React, CSS Modules |
+| API | Node.js, Express 5, TypeScript, Zod, Drizzle ORM |
+| Database | PostgreSQL (Neon serverless) |
+| Auth | JWT, bcryptjs |
+| Email | Nodemailer (SMTP) |
+| Mobile | Expo SDK 58, React Native, React Navigation, Expo SecureStore |
+| Tooling | Turborepo, npm workspaces, ESLint, Prettier |
+
+## Project Structure
+
+```text
+.
+├── apps
+│   ├── api                  # Express + Drizzle REST API
+│   │   ├── drizzle          # Drizzle migration files
+│   │   └── src
+│   │       ├── config       # Environment and database config
+│   │       ├── controllers  # Request handlers
+│   │       ├── db           # Database schema
+│   │       ├── middleware   # Auth, validation, error handling
+│   │       ├── models       # Data access layer
+│   │       ├── routes       # API routes
+│   │       ├── services     # Business logic (including SMTP replies)
+│   │       └── validators   # Zod schemas
+│   ├── mobile               # Expo React Native admin app
+│   │   ├── screens          # Login, Dashboard, Projects, Skills, Experience, Education
+│   │   └── assets
+│   └── web                  # Next.js portfolio + admin dashboard
+│       └── src
+│           ├── app          # App Router pages
+│           ├── config       # Frontend environment config
+│           └── types        # Shared frontend types
+├── packages
+│   ├── eslint-config        # Shared ESLint configuration
+│   ├── types                # Shared TypeScript types
+│   ├── typescript-config    # Shared tsconfig presets
+│   └── ui                   # Shared UI package
+├── package.json
+└── turbo.json
 ```
 
-## What's inside?
+## API Overview
 
-This Turborepo includes the following packages/apps:
+Base URL: `https://new-portfolio-api-one.vercel.app`
 
-### Apps and Packages
+| Endpoint | Description |
+| --- | --- |
+| `GET /api/portfolio` | Portfolio profile and public portfolio data |
+| `GET /api/portfolio/projects` | Projects list |
+| `GET /api/portfolio/skills` | Skills list |
+| `GET /api/portfolio/education` | Education list |
+| `GET /api/projects` | List projects |
+| `POST / PUT / DELETE /api/projects` | Manage projects (admin token required) |
+| `GET /api/skills` | List skills |
+| `POST / PUT / DELETE /api/skills` | Manage skills (admin token required) |
+| `GET /api/experience` | List experience |
+| `POST / PUT / DELETE /api/experience` | Manage experience (admin token required) |
+| `GET /api/education` | List education |
+| `POST / PUT / DELETE /api/education` | Manage education (admin token required) |
+| `GET /api/contact` | Contact details |
+| `POST /api/contact` | Submit a contact message |
+| `GET /api/contact/messages` | List contact messages (admin token required) |
+| `DELETE /api/contact/messages/:id` | Delete a message (admin token required) |
+| `POST /api/contact/messages/:id/reply` | Send an email reply (admin token required) |
+| `POST /api/auth/register` | Register the configured admin account |
+| `POST /api/auth/login` | Log in and receive access/refresh tokens |
+| `POST /api/auth/refresh` | Refresh an access token |
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+## Getting Started
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Prerequisites
 
-### Utilities
+- Node.js `>= 24`
+- npm `11+`
+- A PostgreSQL database (Neon recommended)
+- SMTP credentials (optional, required for contact reply emails)
+- Cloudinary account (optional, required for mobile project image uploads)
 
-This Turborepo has some additional tools already setup for you:
+### 1. Install Dependencies
 
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+npm install
 ```
 
-Without global `turbo`, use your package manager:
+### 2. Configure Environment Variables
 
-```sh
-cd my-turborepo
-npx turbo build
-npm exec turbo build
-npm exec turbo build
+#### API — `apps/api/.env`
+
+Copy `apps/api/.env.example` to `apps/api/.env` and fill in the values.
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `NODE_ENV` | No | `development` or `production` (default: `development`) |
+| `PORT` | No | API port (default: `5000`) |
+| `DATABASE_URL` | Yes | PostgreSQL connection string |
+| `JWT_ACCESS_TOKEN_SECRET` | Yes | Secret for signing access tokens |
+| `JWT_ACCESS_TOKEN_EXPIRY` | No | Access token lifetime (default: `15m`) |
+| `JWT_REFRESH_TOKEN_SECRET` | Yes | Secret for signing refresh tokens |
+| `JWT_REFRESH_TOKEN_EXPIRY` | No | Refresh token lifetime (default: `7d`) |
+| `ADMIN_EMAIL` | Yes | Admin email allowed to register/login |
+| `CLIENT_URL` | No | Local frontend origin for CORS (default: `http://localhost:3000`) |
+| `PRODUCTION_CLIENT_URL` | No | Deployed frontend origin for CORS |
+| `CLOUDINARY_CLOUD_NAME` | No | Cloudinary cloud name |
+| `CLOUDINARY_API_KEY` | No | Cloudinary API key |
+| `CLOUDINARY_API_SECRET` | No | Cloudinary API secret |
+| `SMTP_HOST` | No | SMTP host for contact replies |
+| `SMTP_PORT` | No | SMTP port (default: `587`) |
+| `SMTP_USER` | No | SMTP username |
+| `SMTP_PASS` | No | SMTP password / app password |
+| `SMTP_FROM` | No | From address for reply emails |
+
+#### Web — `apps/web/.env.local`
+
+```env
+NEXT_PUBLIC_NODE_ENV=development
+NEXT_PUBLIC_BACKEND_LOCAL_URL=http://localhost:5000
+NEXT_PUBLIC_BACKEND_LIVE_URL=https://new-portfolio-api-one.vercel.app
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+For production, set `NEXT_PUBLIC_NODE_ENV=production`.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+#### Mobile — `apps/mobile/.env`
 
-```sh
-turbo build --filter=docs
+Optional, needed for Cloudinary image uploads from the mobile app:
+
+```env
+EXPO_PUBLIC_CLOUDINARY_CLOUD_NAME=
+EXPO_PUBLIC_CLOUDINARY_UPLOAD_PRESET=
 ```
 
-Without global `turbo`:
+### 3. Run Locally
 
-```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
+Start the web app and API together:
+
+```bash
+npm run dev
 ```
 
-### Develop
+Run a single app:
 
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
+```bash
+npm run dev --workspace web
+npm run dev --workspace api-backend
 ```
 
-Without global `turbo`, use your package manager:
+Start the mobile app:
 
-```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
+```bash
+npm run start --workspace mobile
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Local URLs:
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+- Web: http://localhost:3000
+- API: http://localhost:5000
 
-```sh
-turbo dev --filter=web
-```
+## Scripts
 
-Without global `turbo`:
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start web and API development servers with Turborepo |
+| `npm run build` | Build web and type-check API |
+| `npm run lint` | Run ESLint across workspaces |
+| `npm run check-types` | Run TypeScript checks |
+| `npm run format` | Format files with Prettier |
+| `npm run db:generate --workspace api-backend` | Generate Drizzle migrations |
+| `npm run db:migrate --workspace api-backend` | Apply Drizzle migrations |
+| `npm run db:seed --workspace api-backend` | Seed initial data |
+| `npm run start --workspace mobile` | Start Expo dev server |
 
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
+## Deployment
 
-### Remote Caching
+- **Web** — Deployed on Vercel from `apps/web`
+- **API** — Deployed on Vercel from `apps/api` (see `apps/api/vercel.json`)
+- **Database** — Neon PostgreSQL
+- **Mobile** — Expo / EAS
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+Make sure production environment variables are configured in the Vercel project settings for both `apps/web` and `apps/api`, and that `PRODUCTION_CLIENT_URL` matches the deployed frontend URL.
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+## Author
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+**Sonam Tembhare** — Full Stack Developer
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+- Email: sonamtembhare01@gmail.com
+- GitHub: https://github.com/sonamtembhare
+- LinkedIn: https://www.linkedin.com/in/sonam-tembhare-69b28b422/

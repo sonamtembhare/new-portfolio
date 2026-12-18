@@ -5,12 +5,19 @@ import {
     editExperience,
     removeExperience,
 } from "../controllers/experience.controller";
+import {
+    authMiddleware,
+    adminMiddleware,
+} from "../middleware/auth.middleware";
 
 const router = Router();
 
+// Public route: anyone can view experience
 router.get("/", getExperience);
-router.post("/", addExperience);
-router.put("/:id", editExperience);
-router.delete("/:id", removeExperience);
+
+// Protected routes: only admin can add, edit, or delete experience
+router.post("/", authMiddleware, adminMiddleware, addExperience);
+router.put("/:id", authMiddleware, adminMiddleware, editExperience);
+router.delete("/:id", authMiddleware, adminMiddleware, removeExperience);
 
 export default router;
