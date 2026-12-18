@@ -62,7 +62,10 @@ export const contacts = pgTable("contacts", {
     id: serial("id").primaryKey(),
     name: varchar("name", { length: 100 }).notNull(),
     email: varchar("email", { length: 255 }).notNull(),
+    subject: varchar("subject", { length: 200 }),
     message: text("message").notNull(),
+    replyMessage: text("reply_message"),
+    repliedAt: timestamp("replied_at"),
     createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 export const experience = pgTable("experience", {

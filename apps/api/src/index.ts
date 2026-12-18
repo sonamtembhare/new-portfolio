@@ -15,9 +15,16 @@ const app = express();
 
 app.use(
     cors({
-        origin: process.env.CLIENT_URL ?? "http://localhost:3000",
+        origin: [
+            process.env.CLIENT_URL,
+            process.env.PRODUCTION_CLIENT_URL,
+            "http://127.0.0.1:3000",
+        ].filter(Boolean) as string[],
+        credentials: true,
     })
 );
+
+
 app.use(express.json());
 
 app.get("/", (_req, res) => {

@@ -8,4 +8,13 @@ export const contactSchema = z.object({
     message: z.string().trim().min(10, "Message must be at least 10 characters"),
 });
 
+export const replySchema = z.object({
+    replyMessage: z
+        .string()
+        .trim()
+        .min(2, "Reply message must be at least 2 characters")
+        .max(5000, "Reply message is too long"),
+});
+
 export type ContactInput = z.infer<typeof contactSchema>;
+export type ReplyInput = z.infer<typeof replySchema>;

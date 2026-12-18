@@ -33,6 +33,13 @@ const sections = [
         path: "/admin/dashboard/experience",
         color: "pink",
     },
+    {
+        title: "Messages",
+        description: "Read and manage messages sent from the contact form.",
+        icon: "✉",
+        path: "/admin/dashboard/messages",
+        color: "blue",
+    },
 ];
 
 export default function AdminDashboard() {
@@ -87,7 +94,7 @@ export default function AdminDashboard() {
                 <nav className="admin-navigation">
                     <button
                         className="admin-nav-item selected"
-                        onClick={() => router.push("/admin/projects")}
+                        onClick={() => router.push("/admin/dashboard")}
                     >
                         <span className="nav-icon">▦</span>
                         <span>Dashboard</span>
@@ -185,7 +192,9 @@ export default function AdminDashboard() {
                             <h2>Manage your portfolio</h2>
                             <p>Select a section to view and manage your content.</p>
                         </div>
-                        <span className="section-total">04 SECTIONS</span>
+                        <span className="section-total">
+                            {String(sections.length).padStart(2, "0")} SECTIONS
+                        </span>
                     </div>
 
                     <div className="admin-card-grid">
