@@ -1,6 +1,8 @@
 
 "use client";
 
+import config from "../../../../config/config";
+
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
@@ -60,10 +62,7 @@ export default function AdminEducationPage() {
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
 
-    const apiUrl =
-        process.env.NEXT_PUBLIC_NODE_ENV === "development"
-            ? process.env.NEXT_PUBLIC_BACKEND_LOCAL_URL
-            : process.env.NEXT_PUBLIC_BACKEND_LIVE_URL;
+    const apiUrl = config.BACKEND_URL;
 
     const getToken = () => {
         const token = localStorage.getItem("adminAccessToken");

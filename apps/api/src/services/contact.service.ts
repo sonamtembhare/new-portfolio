@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { env, isMailConfigured } from "../config/env";
 import { getContactInfo } from "../models/contact.model";
+import { getPortfolio } from "../models/portfolio.model";
 
 export const getContactService = async () => {
     return await getContactInfo();
@@ -62,7 +63,11 @@ export async function sendContactReply({
 }: ContactReplyEmail) {
     const transport = getTransporter();
     const fromAddress = env.SMTP_FROM || env.SMTP_USER;
-    const from = `"Sonam Tembhare" <${fromAddress}>`;
+    const profileRows = await getPortfolio();
+    const profile = Array.isArray(profileRows) ? profileRows[0] : profileRows;
+    const senderName = profile?.name?.trim() || "Portfolio Admin";
+    const senderTitle = profile?.title?.trim() || "Portfolio Owner";
+    const from = `"${senderName}" <${fromAddress}>`;
     const originalSubjectText = originalSubject?.trim() || "";
     const subject = `Re: ${originalSubjectText || "Your message"}`;
 
@@ -72,8 +77,8 @@ export async function sendContactReply({
         replyMessage,
         "",
         "Best regards,",
-        "Sonam Tembhare",
-        "Full Stack Developer",
+        senderName,
+        senderTitle,
         "",
         "----- Original Message -----",
     ];
@@ -91,8 +96,8 @@ export async function sendContactReply({
             <div style="white-space: pre-wrap;">${escapeHtml(replyMessage)}</div>
             <p style="margin-top: 24px;">
                 Best regards,<br />
-                <strong>Sonam Tembhare</strong><br />
-                Full Stack Developer
+                <strong>${escapeHtml(senderName)}</strong><br />
+                ${escapeHtml(senderTitle)}
             </p>
             <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
             <p style="font-size: 13px; color: #6b7280; margin: 0 0 8px;">

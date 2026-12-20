@@ -17,7 +17,9 @@ import { Ionicons } from "@expo/vector-icons";
 import * as SecureStore from "expo-secure-store";
 import * as ImagePicker from "expo-image-picker";
 
-const API_URL = "https://new-portfolio-api-one.vercel.app";
+import config from "../config/config";
+
+const API_URL = config.API_URL ?? "";
 
 type Project = {
     id: number;

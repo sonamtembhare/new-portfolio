@@ -13,11 +13,10 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "Sonam Tembhare | Full Stack Developer",
-    template: "%s | Sonam Tembhare",
+    default: "Portfolio",
+    template: "%s | Portfolio",
   },
-  description:
-    "Portfolio of Sonam Tembhare, a Full Stack Web & Mobile App Developer.",
+  description: "Personal portfolio website.",
 };
 
 export default function RootLayout({

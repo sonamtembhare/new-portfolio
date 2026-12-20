@@ -12,7 +12,9 @@ import {
 import { StatusBar } from "expo-status-bar";
 import * as SecureStore from "expo-secure-store";
 
-const API_URL = "https://new-portfolio-api-one.vercel.app";
+import config from "../config/config";
+
+const API_URL = config.API_URL ?? "";
 
 export default function LoginScreen({ navigation }: any) {
     const [email, setEmail] = useState("");
@@ -20,6 +22,14 @@ export default function LoginScreen({ navigation }: any) {
     const [showPassword, setShowPassword] = useState(false);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
+
+    const handleBackToPortfolio = () => {
+        if (navigation.canGoBack()) {
+            navigation.goBack();
+        } else {
+            navigation.replace("Portfolio");
+        }
+    };
 
     const handleLogin = async () => {
         if (!email.trim() || !password) {
@@ -76,6 +86,15 @@ export default function LoginScreen({ navigation }: any) {
             <StatusBar style="dark" />
 
             <View style={styles.card}>
+                <TouchableOpacity
+                    style={styles.backButton}
+                    onPress={handleBackToPortfolio}
+                    activeOpacity={0.7}
+                >
+                    <Ionicons name="arrow-back" size={18} color="#1D4ED8" />
+                    <Text style={styles.backButtonText}>Back to Portfolio</Text>
+                </TouchableOpacity>
+
                 <Text style={styles.title}>Admin Login</Text>
                 <Text style={styles.subtitle}>
                     Sign in to manage your portfolio
@@ -145,6 +164,18 @@ const styles = StyleSheet.create({
         padding: 25,
         borderRadius: 18,
         elevation: 4,
+    },
+    backButton: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        alignSelf: "flex-start",
+        marginBottom: 18,
+    },
+    backButtonText: {
+        color: "#1D4ED8",
+        fontSize: 13,
+        fontWeight: "600",
     },
     title: {
         fontSize: 28,

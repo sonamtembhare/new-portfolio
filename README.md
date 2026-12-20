@@ -14,7 +14,7 @@ A full-stack personal portfolio and content management platform for **Sonam Temb
 
 This project showcases projects, skills, experience, and education, while giving the site owner an authenticated admin dashboard to manage content and respond to contact messages.
 
-The contact form stores messages in PostgreSQL and supports replying to visitors directly from the admin dashboard over SMTP. An Expo mobile app provides on-the-go management for projects, skills, experience, and education.
+The contact form stores messages in PostgreSQL and supports replying to visitors directly from the admin dashboard over SMTP. The Expo mobile app opens with a public read-only portfolio view and provides an admin login for on-the-go management of projects, skills, experience, and education.
 
 ## Features
 
@@ -23,7 +23,7 @@ The contact form stores messages in PostgreSQL and supports replying to visitors
 - **Contact workflow** — Stores `name`, `email`, `subject`, and `message`; admin can reply via SMTP and track reply status
 - **Authentication** — JWT access/refresh tokens with admin-protected management routes
 - **Media uploads** — Cloudinary integration for project images in the mobile app
-- **Mobile admin app** — Expo React Native app with CRUD screens for Projects, Skills, Experience, and Education
+- **Mobile portfolio + admin app** — Expo React Native app with a public portfolio view and admin-protected CRUD screens for Projects, Skills, Experience, and Education
 - **Responsive UI** — Light, modern portfolio layout optimized for desktop and mobile
 
 ## Tech Stack
@@ -54,8 +54,8 @@ The contact form stores messages in PostgreSQL and supports replying to visitors
 │   │       ├── routes       # API routes
 │   │       ├── services     # Business logic (including SMTP replies)
 │   │       └── validators   # Zod schemas
-│   ├── mobile               # Expo React Native admin app
-│   │   ├── screens          # Login, Dashboard, Projects, Skills, Experience, Education
+│   ├── mobile               # Expo React Native portfolio + admin app
+│   │   ├── screens          # Portfolio, Login, Dashboard, Projects, Skills, Experience, Education
 │   │   └── assets
 │   └── web                  # Next.js portfolio + admin dashboard
 │       └── src
@@ -180,6 +180,8 @@ Start the mobile app:
 ```bash
 npm run start --workspace mobile
 ```
+
+The mobile app opens on the public portfolio screen. Use the **Admin** button in the top-right corner to open the admin login and manage content.
 
 Local URLs:
 
